@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr" translate="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TINI, cebine sığan sentezleyici</title>
+    <meta name="description" content="TINI: on üç tuş, tek kadran, dört tını. Tarayıcında çalabildiğin, tamamı kodla üretilmiş bir cep sentezleyicisi." />
+    <meta name="google" content="notranslate" />
+    <meta name="theme-color" content="#a9cbe0" />
+    <meta property="og:title" content="TINI, cebine sığan sentezleyici" />
+    <meta property="og:description" content="Tarayıcında çalabildiğin bir cep sentezleyicisi. 3D model, görsel ya da ses dosyası olmadan, kodla üretildi." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  </head>
+  <body class="is-loading">
+    <a class="skip" href="#cal" data-i18n="skip">Doğrudan çalmaya geç</a>
+
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <div class="loader" id="loader" role="status" aria-label="TINI">
+      <div class="loader__keys" aria-hidden="true"></div>
+    </div>
+
+    <header class="top">
+      <a class="top__logo" href="#giris" aria-label="TINI" data-go="giris">TINI</a>
+      <div class="top__actions">
+        <button class="chip" id="lang" type="button" aria-label="Switch to English">EN</button>
+        <button class="chip chip--sound" id="sound" type="button" aria-pressed="true" data-i18n-label="sound">
+          <svg viewBox="0 0 44 20" width="44" height="20" aria-hidden="true"><path id="soundwave" d="M2 10H42" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="keynav" id="keynav" aria-label="Bölümler" data-i18n-label="nav"></nav>
+
+    <main id="story">
+      <section class="sec hero" id="giris">
+        <div class="hero__word back"><h1 class="word" id="wordmark" aria-label="TINI"></h1></div>
+        <div class="hero__foot front">
+          <div class="hero__lead">
+            <p class="lead" data-i18n="hero.lead">Cebine sığan sentezleyici. On üç tuş, tek kadran, dört tını.</p>
+            <a class="key-btn" href="#cal" data-go="cal"><span data-i18n="hero.cta">Çalmaya başla</span></a>
+          </div>
+          <p class="hero__hint" data-i18n="hero.hint">Klavyende A ile K arasındaki tuşlara bas. TINI hemen çalar.</p>
+        </div>
+      </section>
+
+      <section class="sec idea" id="fikir">
+        <div class="pin front">
+          <p class="idea__text" id="ideaText" data-i18n="idea.text">Müzik yapmak için önce kurulum yapman gerekmesin. TINI’yi aç, bir tuşa bas, kadranı çevir. Menü yok, hesap yok, güncelleme yok. Yalnızca ses var.</p>
+          <p class="idea__size" data-i18n="idea.size">16 cm eninde, 19 mm kalınlığında, 245 gram.</p>
+        </div>
+      </section>
+
+      <section class="sec inside" id="ici">
+        <div class="pin front">
+          <h2 class="inside__title title" data-split data-i18n="inside.title">İçinde ne varsa ses için.</h2>
+          <div class="inside__steps" id="insideSteps"></div>
+          <ol class="inside__tags" id="insideTags" aria-hidden="true"></ol>
+        </div>
+      </section>
+
+      <section class="sec dial" id="kadran">
+        <div class="pin back"><div class="dial__word" id="dialWord" aria-hidden="true"></div></div>
+        <div class="pin front pin--over">
+          <div class="dial__surface" id="dialSurface" aria-hidden="true"></div>
+          <div class="dial__copy">
+            <h2 class="title" data-split data-i18n="dial.title">Tek kadran, bütün tını.</h2>
+            <p class="body" data-i18n="dial.body">Sola çevir, ses yumuşasın. Sağa çevir, keskinleşsin. Kadranı tutup sen de çevirebilirsin.</p>
+            <p class="dial__readout"><span data-i18n="dial.filter">Filtre</span> <output id="dialHz">1.240 Hz</output></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec colors" id="renkler">
+        <div class="pin back"><div class="colors__names" id="colorNames" aria-hidden="true"></div></div>
+        <div class="pin front pin--over">
+          <h2 class="colors__title" data-i18n="colors.title">Dört renk, dört ses.</h2>
+          <div class="colors__copy" id="colorCopy"></div>
+          <button class="key-btn" id="colorPlay" type="button"><span data-i18n="colors.listen">Bu rengi dinle</span></button>
+        </div>
+      </section>
+
+      <section class="sec play" id="cal">
+        <div class="pin front">
+          <div class="play__head">
+            <h2 class="title" data-split data-i18n="play.title">Sıra sende.</h2>
+            <p class="body" data-i18n="play.body">Klavyenle, farenle ya da parmağınla çal.</p>
+          </div>
+          <div class="play__surface" id="playSurface" aria-hidden="true"></div>
+          <div class="play__hints" id="playHints" aria-hidden="true"></div>
+          <div class="play__bar" data-ui>
+            <button class="key-btn" id="songBtn" type="button" aria-pressed="false"><span data-i18n="play.song">Örnek parçayı çal</span></button>
+            <div class="swatches" id="swatches" role="radiogroup" data-i18n-label="play.swatches" aria-label="Renk ve ses"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec pit" id="parcalar">
+        <div class="pin back">
+          <h2 class="pit__title title title--xl" data-split data-i18n="pit.title">Her parçanın ayrı bir sesi var.</h2>
+        </div>
+        <div class="pin front pin--over pit__front">
+          <div class="pit__side">
+            <p class="body" data-i18n="pit.body">İmlecini aralarında gezdir. Çarpıştıkça çalarlar.</p>
+            <button class="key-btn" id="burst" type="button"><span data-i18n="pit.burst">Hepsini havaya at</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec specs" id="kunye">
+        <div class="specs__inner front">
+          <h2 class="title" data-split data-i18n="specs.title">Künye</h2>
+          <dl class="specs__list" id="specsList"></dl>
+        </div>
+      </section>
+
+      <footer class="sec end" id="son">
+        <div class="end__inner front">
+          <h2 class="title" data-split data-i18n="end.title">TINI gerçek bir ürün değil. Ama çıkardığı ses gerçek.</h2>
+          <div class="end__foot">
+            <p class="body" data-i18n="end.body">Bu site bir frontend çalışması. Cihaz, dokular ve sesler tarayıcında kodla üretiliyor. İndirilen tek bir 3D model, görsel ya da ses dosyası yok.</p>
+            <p class="end__stack">TypeScript, Three.js, GLSL, GSAP, Web Audio, Rapier</p>
+            <div class="end__links">
+              <a class="key-btn" href="#giris" data-go="giris"><span data-i18n="end.top">Başa dön</span></a>
+              <a class="link" id="repo" hidden data-i18n="end.source" href="#">Kaynak kodu</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <noscript>TINI, JavaScript ile çalışan bir 3D deneyim. Görmek için JavaScript’i aç.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
