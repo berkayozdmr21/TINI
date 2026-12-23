@@ -15,9 +15,9 @@ TINI gerçekte olmayan bir sentezleyici. Tanıtım sitesi ise gerçek. Sayfayı 
 
 ## Sesli izle
 
-https://github.com/user-attachments/assets/76bf91ec-aa5c-4161-8e2f-4653f2f511b6
+https://github.com/user-attachments/assets/93e92202-4265-42c9-97e6-b5d12b96384c
 
-Bütün sayfa 55 saniyede. Sesi aç: duyduğun her şeyi TINI o anda çalıyor, rengi değişince sesi de değişiyor.
+Bütün sayfa 52 saniyede. Video sessiz başlıyor, sesi aç: duyduğun her şeyi TINI o anda çalıyor, rengi değişince sesi de değişiyor.
 
 ## Tur
 

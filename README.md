@@ -15,9 +15,9 @@ TINI is a synthesizer that does not exist, and a product site for it that does. 
 
 ## Watch it with sound
 
-https://github.com/user-attachments/assets/76bf91ec-aa5c-4161-8e2f-4653f2f511b6
+https://github.com/user-attachments/assets/93e92202-4265-42c9-97e6-b5d12b96384c
 
-The whole page in 55 seconds. Turn the sound on: everything you hear is TINI playing live, and its voice changes with its colour.
+The whole page in 52 seconds. It starts muted, so turn the sound on: everything you hear is TINI playing live, and its voice changes with its colour.
 
 ## The tour
 
